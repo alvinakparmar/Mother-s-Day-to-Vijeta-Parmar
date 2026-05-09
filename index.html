@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>For Vijeta Mummy - Mother's Day</title>
+    <!-- Google Fonts for elegant but mobile-optimized reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(145deg, #fff9f0 0%, #ffe6e6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a2e2e;
+        }
+
+        /* =========  HEART OPENING MESSAGE (PHONE-OPTIMIZED) ========= */
+        .heart-opening {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #ffb7b7, #ff8a8a);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.1s ease, visibility 0.2s;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .heart-opening.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .heart-icon {
+            font-size: 28vw;
+            max-width: 180px;
+            animation: heartbeat 1.4s infinite ease;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+        }
+        .opening-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 7vw, 2.5rem);
+            margin-top: 20px;
+            background: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #c33c3c;
+            text-align: center;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-left: 16px;
+            margin-right: 16px;
+        }
+        .tap-hint {
+            margin-top: 30px;
+            font-size: clamp(0.8rem, 4vw, 1rem);
+            color: #fff5e6;
+            font-weight: 500;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 20px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); text-shadow: 0 0 12px rgba(255,80,80,0.6);}
+            100% { transform: scale(1); }
+        }
+        
+        /* =========  MAIN WEBSITE PAGES (RESPONSIVE) ========= */
+        .page {
+            min-height: 100vh;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .page-1, .page-2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+        .page-1 {
+            background: linear-gradient(125deg, #fff2e6, #ffe0e7);
+        }
+        .page-2 {
+            background: linear-gradient(115deg, #ffeef4, #fff3e0);
+        }
+        
+        /* MAIN CARD - fully responsive */
+        .love-card {
+            max-width: 100%;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 20px 35px rgba(110, 40, 40, 0.2);
+            overflow: hidden;
+            padding: 24px 20px 40px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,215,180,0.7);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 8vw, 3rem);
+            color: #b14747;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+            word-break: break-word;
+        }
+        .sub {
+            text-align: center;
+            font-size: clamp(0.9rem, 4vw, 1.2rem);
+            font-weight: 500;
+            color: #ad6b6b;
+            border-bottom: 2px dashed #f3c3b3;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 20px;
+            padding-bottom: 8px;
+        }
+        
+        /* GALLERY FRAMES - perfectly wraps on mobile */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 25px;
+        }
+        .photo-frame {
+            background: #fffaf2;
+            padding: 12px 12px 18px 12px;
+            border-radius: 32px;
+            box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);
+            width: calc(50% - 20px);
+            min-width: 150px;
+            flex: 1 1 160px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #ffe2cc;
+        }
+        /* on mobile, 2 columns by default, but if screen very small, still fine */
+        @media (max-width: 520px) {
+            .photo-frame {
+                width: calc(50% - 12px);
+                min-width: 130px;
+            }
+            .gallery {
+                gap: 16px;
+            }
+        }
+        @media (max-width: 380px) {
+            .photo-frame {
+                width: 100%;
+                max-width: 260px;
+            }
+            .gallery {
+                justify-content: center;
+            }
+        }
+        .photo-frame:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -12px rgba(95, 45, 45, 0.3);
+        }
+        .photo-frame img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 24px;
+            display: block;
+            background: #f0dbcf;
+        }
+        .photo-caption {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+            color: #c0695a;
+            font-size: clamp(0.7rem, 3.5vw, 0.9rem);
+            padding: 0 5px;
+        }
+        
+        /* message box */
+        .message-box {
+            background: #fff5eb;
+            border-radius: 40px;
+            padding: 22px 18px;
+            margin: 20px 0 20px;
+            text-align: center;
+            font-size: clamp(0.95rem, 4vw, 1.2rem);
+            line-height: 1.55;
+            font-weight: 500;
+            color: #553b3b;
+            border-left: 6px solid #ffb48a;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.05);
+        }
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.1rem, 5vw, 1.5rem);
+            text-align: right;
+            margin-top: 16px;
+            font-style: italic;
+            color: #bc6f5e;
+        }
+        
+        /* navigation buttons - large touch area for mobile */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0 15px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #e2b9aa;
+            border: none;
+            font-size: clamp(1rem, 4.5vw, 1.2rem);
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #3f2626;
+            font-family: 'Raleway', sans-serif;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            min-width: 180px;
+            touch-action: manipulation;
+        }
+        .nav-btn:active {
+            transform: scale(0.96);
+            background: #d49c88;
+        }
+        
+        /* page 2 specific */
+        .heart-message {
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .list-love {
+            text-align: left;
+            max-width: 100%;
+            margin: 20px auto;
+            background: #fffbee;
+            padding: 20px 24px;
+            border-radius: 40px;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            line-height: 1.7;
+        }
+        .list-love li {
+            margin: 14px 0;
+            list-style-type: '❤️ ';
+            padding-left: 8px;
+            word-break: break-word;
+        }
+        .footer-credit {
+            text-align: center;
+            margin-top: 35px;
+            font-size: clamp(0.65rem, 3vw, 0.75rem);
+            opacity: 0.75;
+            padding: 0 8px;
+        }
+        
+        /* page visibility */
+        .hidden-page {
+            display: none;
+        }
+        .active-page {
+            display: flex;
+        }
+        
+        /* floating heart (decor) */
+        .floating-heart {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            font-size: 28px;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 99;
+        }
+        
+        /* extra helper note for image replacement (soft & dismissable) */
+        .helper-toast {
+            position: fixed;
+            bottom: 70px;
+            left: 16px;
+            right: 16px;
+            background: #2c1e1ab3;
+            backdrop-filter: blur(12px);
+            color: #ffefdf;
+            padding: 10px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            text-align: center;
+            z-index: 1000;
+            font-weight: 500;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        
+        /* images smooth */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* improve scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEART OPENING MESSAGE - fully responsive and touch friendly -->
+<div id="heartOpening" class="heart-opening">
+    <div class="heart-icon">💖</div>
+    <div class="opening-text">For Vijeta Parmar<br> Happy Mother's Day</div>
+    <div class="tap-hint">✨ tap anywhere to open ✨</div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="mainSite" style="display: none;">
+    <div class="floating-heart">🌸💖🌸</div>
+    
+    <!-- PAGE 1 - GALLERY + FIRST LOVELY MESSAGE -->
+    <div id="page1" class="page page-1 active-page">
+        <div class="love-card">
+            <h1>🌷 Happy Mother's Day 🌷</h1>
+            <div style="text-align: center;">
+                <span class="sub">to the heartbeat of our family</span>
+            </div>
+
+            <!-- PHOTO GALLERY - FRAMES WITH PLACEHOLDERS (you replace images) -->
+            <div class="gallery" id="imageGallery">
+    <div class="photo-frame">
+        <img id="momImg1" src="2.jpg" alt="Mom memory 1">
+        <div class="photo-caption">✨ Her Beautiful Smile ✨</div>
+    </div>
+    <div class="photo-frame">
+        <img id="momImg2" src="1.jpg" alt="Family joy">
+        <div class="photo-caption">🌸 Unforgettable Moments 🌸</div>
+    </div>
+    <div class="photo-frame">
+        <img id="momImg3" src="3.jpg" alt="Love and care">
+        <div class="photo-caption">💖 Endless Love 💖</div>
+    </div>
+</div>
+            <div class="message-box">
+    "I thank the stars every day to be your child, and I hope you experience all the happiness in this world. We love you till infinity and more. And just like your name 'Vijeta', you're always going to be the winner of our hearts. 💖"
+    <div class="signature">— Alvina</div>
+</div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="toPage2Btn">💌 Next: Heartfelt Letter →</button>
+            </div>
+            <div class="footer-credit">💐 Made with endless love — Mother's Day 💐</div>
+        </div>
+    </div>
+
+    <!-- PAGE 2 - DEEPER MESSAGES + EXTRA FRAMES -->
+    <div id="page2" class="page page-2 hidden-page">
+        <div class="love-card">
+            <div class="heart-message">💞 A Letter From My Heart 💞</div>
+            <div class="message-box" style="background: #fff5ea;">
+    <p style="font-size:clamp(1rem,4vw,1.2rem); font-weight: 600;">💝 To My Cutie Mummy,</p>
+    <p style="margin-top: 12px;">You are my safest place because I know you will never judge me no matter how many times I fail or disappoint you.</p>
+    <p style="margin-top: 12px;">The amount of effort you take to keep all of us together and the hard work you put in every day with a smile on your face motivates me to be like you.</p>
+    <p style="margin-top: 12px;">Even after facing struggles your whole life, you have never let any of that affect us and each and every day you make us laugh by just being the cutie that you are.</p>
+    <p style="margin-top: 18px; font-weight: 600;">Keep being this beautiful and cutie patootie forever. 🌸💖</p>
+    <div class="signature">Always and forever,<br>Alvina🕊️</div>
+</div>
+            <!-- additional frames on second page -->
+            <h3 style="text-align:center; margin-top: 20px; font-size: clamp(1.1rem, 5vw, 1.4rem);">💖 Precious Frames of You 💖</h3>
+            <div class="gallery" style="gap: 20px; margin-top: 16px;">
+                <div class="photo-frame">
+                    <img id="momImg1" src="4.png" alt="Mom memory 1">            <div class="photo-caption">✨ Beautiful Soul ✨</div>
+                </div>
+                <div class="photo-frame">
+                    <img id="momImg1" src="5.jpg" alt="Mom memory 1">          <div class="photo-caption">☀️ Sunshine in my life ☀️</div>
+                </div>
+            </div>
+
+            <div class="list-love">
+                <ul style="list-style: none;">
+                    <li>❤️ You are my safest place</li>
+                    <li>❤️ The only person who understands me</li>
+                    <li>❤️ I hope to make you the most proud mother</li>
+                    <li>❤️ Alvina, Rachel , Irene love you the most</li>
+                </ul>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" id="toPage1Btn">🌷 Back to Main Greeting 🌷</button>
+            </div>
+            <div class="footer-credit">🌸 Always and forever, mom. You're my greatest blessing. 🌸</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Heart opening message with smooth reveal
+        const heartOverlay = document.getElementById('heartOpening');
+        const mainSite = document.getElementById('mainSite');
+        
+        function openHeartAndShowSite() {
+            if (!heartOverlay) return;
+            heartOverlay.classList.add('hidden');
+            setTimeout(() => {
+                if (heartOverlay.style.display !== 'none') {
+                    heartOverlay.style.display = 'none';
+                }
+            }, 1100);
+            mainSite.style.display = 'block';
+            document.body.style.overflow = 'auto';
+            document.title = "💖 Happy Mother's Day, Mummy! 💖";
+            // tiny confetti effect? not needed - but let's add a subtle heart rain for joy? optional but fun.
+            createSubtleHeartBurst();
+        }
+        
+        function createSubtleHeartBurst() {
+            // just adds a couple of floating hearts after opening for smile
+            for(let i=0; i<8; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.bottom = '-20px';
+                    heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '1999';
+                    heart.style.opacity = '0.8';
+                    heart.style.transition = 'all 2.5s ease-out';
+                    document.body.appendChild(heart);
+                    setTimeout(() => {
+                        heart.style.transform = 'translateY(-100vh) rotate(15deg)';
+                        heart.style.opacity = '0';
+                    }, 20);
+                    setTimeout(() => heart.remove(), 2700);
+                }, i * 60);
+            }
+        }
+        
+        heartOverlay.addEventListener('click', openHeartAndShowSite);
+        heartOverlay.addEventListener('touchstart', openHeartAndShowSite);
+        // make overlay accessible
+        heartOverlay.setAttribute('tabindex', '0');
+        heartOverlay.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') openHeartAndShowSite(); });
+        
+        // Two-page navigation (smooth and mobile friendly)
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const toPage2Btn = document.getElementById('toPage2Btn');
+        const toPage1Btn = document.getElementById('toPage1Btn');
+        
+        function showPage(pageNum) {
+            if (pageNum === 1) {
+                page1.classList.remove('hidden-page');
+                page2.classList.add('hidden-page');
+                page1.classList.add('active-page');
+                page2.classList.remove('active-page');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                page2.classList.remove('hidden-page');
+                page1.classList.add('hidden-page');
+                page2.classList.add('active-page');
+                page1.classList.remove('active-page');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        if (toPage2Btn) {
+            toPage2Btn.addEventListener('click', (e) => { showPage(2); });
+            toPage2Btn.addEventListener('touchstart', (e) => { e.preventDefault(); showPage(2); });
+        }
+        if (toPage1Btn) {
+            toPage1Btn.addEventListener('click', (e) => { showPage(1); });
+            toPage1Btn.addEventListener('touchstart', (e) => { e.preventDefault(); showPage(1); });
+        }
+        
+        // FUNCTION FOR USER TO REPLACE IMAGES: clear instruction for mobile/desktop
+        // Show simple helper that disappears after some seconds, with guidance to replace images
+        setTimeout(() => {
+            if (mainSite.style.display === 'block') {
+                showImageHelper();
+            } else {
+                const observer = new MutationObserver((mutations) => {
+                    if (mainSite.style.display === 'block') {
+                        showImageHelper();
+                        observer.disconnect();
+                    }
+                });
+                observer.observe(mainSite, { attributes: true, attributeFilter: ['style'] });
+            }
+        }, 300);
+        
+        
+        // touch friendly: add heart effect on photo double-tap / tap love
+        const allPhotoFrames = document.querySelectorAll('.photo-frame');
+        allPhotoFrames.forEach(frame => {
+            frame.addEventListener('dblclick', () => {
+                showFloatingLove(frame);
+            });
+            frame.addEventListener('touchstart', (e) => {
+                // double tap detection simple (simulate love on longtap? but we do quick dbl)
+                let lastTap = frame.dataset.lastTap;
+                if (lastTap && Date.now() - lastTap < 300) {
+                    showFloatingLove(frame);
+                    e.preventDefault();
+                }
+                frame.dataset.lastTap = Date.now();
+            });
+        });
+        
+        function showFloatingLove(element) {
+            const rect = element.getBoundingClientRect();
+            const heartSpan = document.createElement('div');
+            heartSpan.innerHTML = '💗';
+            heartSpan.style.position = 'fixed';
+            heartSpan.style.left = rect.left + rect.width/2 + 'px';
+            heartSpan.style.top = rect.top + rect.height/3 + 'px';
+            heartSpan.style.fontSize = '36px';
+            heartSpan.style.pointerEvents = 'none';
+            heartSpan.style.zIndex = '9999';
+            heartSpan.style.opacity = '1';
+            heartSpan.style.transition = 'transform 0.8s ease, opacity 1s';
+            heartSpan.style.transform = 'scale(1)';
+            document.body.appendChild(heartSpan);
+            setTimeout(() => {
+                heartSpan.style.transform = 'translateY(-70px) scale(1.5)';
+                heartSpan.style.opacity = '0';
+            }, 20);
+            setTimeout(() => heartSpan.remove(), 1000);
+        }
+        
+        // floating heart on any navigation button touch
+        const allBtns = document.querySelectorAll('.nav-btn');
+        allBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const rect = btn.getBoundingClientRect();
+                createHeartPop(rect.left + rect.width/2, rect.top + rect.height/2);
+            });
+            btn.addEventListener('touchstart', (e) => {
+                const rect = btn.getBoundingClientRect();
+                createHeartPop(rect.left + rect.width/2, rect.top + rect.height/2);
+            });
+        });
+        
+        function createHeartPop(x, y) {
+            const heartSpan = document.createElement('div');
+            heartSpan.innerHTML = '💖';
+            heartSpan.style.position = 'fixed';
+            heartSpan.style.left = x + 'px';
+            heartSpan.style.top = y + 'px';
+            heartSpan.style.fontSize = '38px';
+            heartSpan.style.pointerEvents = 'none';
+            heartSpan.style.zIndex = '9999';
+            heartSpan.style.opacity = '1';
+            heartSpan.style.transform = 'translate(-50%, -50%)';
+            heartSpan.style.transition = 'all 0.7s ease-out';
+            document.body.appendChild(heartSpan);
+            setTimeout(() => {
+                heartSpan.style.transform = 'translate(-50%, -80px) scale(1.2)';
+                heartSpan.style.opacity = '0';
+            }, 20);
+            setTimeout(() => heartSpan.remove(), 900);
+        }
+        
+        // Enable smooth body scrolling initially
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (mainSite.style.display === 'block') document.body.style.overflow = 'auto';
+            }, 200);
+        });
+        
+        // ensure all viewport units work perfectly on mobile
+        const setVH = () => {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        };
+        setVH();
+        window.addEventListener('resize', setVH);
+        
+        console.log("%c🌷 MOTHER'S DAY WEBSITE READY - Fully responsive for your mom! 🌷", "color:#c45b5b; font-size:14px;");
+        console.log("📸 Replace Images: Use any image URLs or local files. Edit the 'src' of img with ids: momImg1, momImg2, momImg3, momImg4, momImg5 for perfect frames. Have fun!");
+    })();
+</script>
+</body>
+</html>
